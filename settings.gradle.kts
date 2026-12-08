@@ -18,7 +18,16 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-
+enableFeaturePreview("TYPESAFE_PROJECT_ACCESSORS")
 rootProject.name = "ReleaseRadar"
 include(":app")
- 
+include(":core:model")
+include(":core:domain")
+include(":core:network")
+include(":core:database")
+include(":core:datastore")
+include(":core:ui")
+include(":feature:radar")
+include(":feature:discover")
+include(":feature:detail")
+include(":feature:settings")
