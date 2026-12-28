@@ -4,10 +4,8 @@ import com.tpmo.releaseradar.core.network.BuildConfig
 import com.tpmo.releaseradar.core.network.api.GitHubApi
 import com.tpmo.releaseradar.core.network.interceptor.AuthTokenProvider
 import com.tpmo.releaseradar.core.network.interceptor.ETagInterceptor
-import com.tpmo.releaseradar.core.network.interceptor.ETagStore
 import com.tpmo.releaseradar.core.network.interceptor.GitHubHeadersInterceptor
 import com.tpmo.releaseradar.core.network.interceptor.GuestAuthTokenProvider
-import com.tpmo.releaseradar.core.network.interceptor.InMemoryETagStore
 import com.tpmo.releaseradar.core.network.interceptor.RateLimitInterceptor
 import dagger.Binds
 import dagger.Module
@@ -26,10 +24,6 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class NetworkBindingsModule {
-    @Binds
-    @Singleton
-    abstract fun bindETagStore(impl: InMemoryETagStore): ETagStore
-
     @Binds
     @Singleton
     abstract fun bindAuthTokenProvider(impl: GuestAuthTokenProvider): AuthTokenProvider
