@@ -69,7 +69,7 @@ dependencies {
     implementation(projects.feature.discover)
     implementation(projects.feature.detail)
     implementation(projects.feature.settings)
-
+    implementation(projects.core.data)
     implementation(libs.androidx.navigation.compose)
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)

@@ -40,9 +40,9 @@ dependencies {
     implementation(libs.kotlinx.coroutines.core)
     implementation(libs.kotlinx.serialization.json)
 
-    implementation(libs.okhttp)
+    api(libs.okhttp)
     implementation(libs.okhttp.logging)
-    implementation(libs.retrofit)
+    api(libs.retrofit)
     implementation(libs.retrofit.serialization)
 
     implementation(libs.hilt.android)
