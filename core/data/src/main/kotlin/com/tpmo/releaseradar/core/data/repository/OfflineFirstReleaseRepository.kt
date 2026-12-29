@@ -7,6 +7,8 @@ import com.tpmo.releaseradar.core.database.dao.ReleaseDao
 import com.tpmo.releaseradar.core.database.dao.WatchedRepoDao
 import com.tpmo.releaseradar.core.database.entity.asExternalModel
 import com.tpmo.releaseradar.core.domain.parser.ChangelogTagParser
+import com.tpmo.releaseradar.core.domain.repository.ReleaseRepository
+import com.tpmo.releaseradar.core.domain.repository.SyncResult
 import com.tpmo.releaseradar.core.model.MigrationStatus
 import com.tpmo.releaseradar.core.model.ReleaseNote
 import com.tpmo.releaseradar.core.model.WatchedRepo

@@ -11,15 +11,16 @@ class ETagInterceptor
     ) : Interceptor {
         override fun intercept(chain: Interceptor.Chain): Response {
             val originalRequest = chain.request()
-            if (!originalRequest.method.equals("GET", ignoreCase = true)) {
-                return chain.proceed(originalRequest)
+            val enabled = originalRequest.header(HEADER_ENABLE_ETAG_CACHE) == "true"
+            val requestBuilder = originalRequest.newBuilder().removeHeader(HEADER_ENABLE_ETAG_CACHE)
+            if (!enabled || !originalRequest.method.equals("GET", ignoreCase = true)) {
+                return chain.proceed(requestBuilder.build())
             }
 
             val cacheKey = originalRequest.url.toString()
-            val requestBuilder = originalRequest.newBuilder()
 
             if (originalRequest.header(HEADER_IF_NONE_MATCH) == null) {
-                etagStore.getETag(cacheKey)?.let { cachedETag ->
+                etagStore.getETag(cacheKey)?.takeIf { it.isNotBlank() }?.let { cachedETag ->
                     requestBuilder.header(HEADER_IF_NONE_MATCH, cachedETag)
                 }
             }
@@ -34,8 +35,10 @@ class ETagInterceptor
             return response
         }
 
-        private companion object {
-            const val HEADER_ETAG = "ETag"
-            const val HEADER_IF_NONE_MATCH = "If-None-Match"
+        companion object {
+            const val HEADER_ENABLE_ETAG_CACHE = "X-ETag-Cache"
+            const val HEADER_ENABLE_ETAG_CACHE_ENTRY = "$HEADER_ENABLE_ETAG_CACHE: true"
+            private const val HEADER_ETAG = "ETag"
+            private const val HEADER_IF_NONE_MATCH = "If-None-Match"
         }
     }

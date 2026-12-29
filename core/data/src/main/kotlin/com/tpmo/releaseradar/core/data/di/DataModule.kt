@@ -2,8 +2,8 @@ package com.tpmo.releaseradar.core.data.di
 
 import com.tpmo.releaseradar.core.data.network.RoomETagStore
 import com.tpmo.releaseradar.core.data.repository.OfflineFirstReleaseRepository
-import com.tpmo.releaseradar.core.data.repository.ReleaseRepository
 import com.tpmo.releaseradar.core.domain.parser.ChangelogTagParser
+import com.tpmo.releaseradar.core.domain.repository.ReleaseRepository
 import com.tpmo.releaseradar.core.network.interceptor.ETagStore
 import dagger.Binds
 import dagger.Module
