@@ -1,7 +1,6 @@
 package com.tpmo.releaseradar.core.data
 
 import com.tpmo.releaseradar.core.data.repository.OfflineFirstReleaseRepository
-import com.tpmo.releaseradar.core.data.repository.SyncResult
 import com.tpmo.releaseradar.core.database.dao.HttpETagDao
 import com.tpmo.releaseradar.core.database.dao.ReleaseDao
 import com.tpmo.releaseradar.core.database.dao.WatchedRepoDao
@@ -9,6 +8,7 @@ import com.tpmo.releaseradar.core.database.entity.HttpETagEntity
 import com.tpmo.releaseradar.core.database.entity.ReleaseEntity
 import com.tpmo.releaseradar.core.database.entity.WatchedRepoEntity
 import com.tpmo.releaseradar.core.domain.parser.ChangelogTagParser
+import com.tpmo.releaseradar.core.domain.repository.SyncResult
 import com.tpmo.releaseradar.core.model.ChangeTag
 import com.tpmo.releaseradar.core.model.MigrationStatus
 import com.tpmo.releaseradar.core.model.WatchedRepo

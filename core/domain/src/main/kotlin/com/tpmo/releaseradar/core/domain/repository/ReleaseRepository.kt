@@ -1,4 +1,4 @@
-package com.tpmo.releaseradar.core.data.repository
+package com.tpmo.releaseradar.core.domain.repository
 
 import com.tpmo.releaseradar.core.model.MigrationStatus
 import com.tpmo.releaseradar.core.model.ReleaseNote

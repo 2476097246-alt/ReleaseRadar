@@ -102,12 +102,33 @@ class GitHubNetworkTest {
             val firstResponse = api.getReleases(owner = "JetBrains", repo = "kotlin")
             assertEquals(200, firstResponse.code())
             assertEquals("v2.1.0", firstResponse.body()?.first()?.tagName)
-            assertNull(mockWebServer.takeRequest().getHeader("If-None-Match"))
+            val firstRequest = mockWebServer.takeRequest()
+            assertNull(firstRequest.getHeader("If-None-Match"))
+            assertNull(firstRequest.getHeader(ETagInterceptor.HEADER_ENABLE_ETAG_CACHE))
 
             val secondResponse = api.getReleases(owner = "JetBrains", repo = "kotlin")
             assertEquals(304, secondResponse.code())
             assertNull(secondResponse.body())
-            assertEquals("W/\"abc-123\"", mockWebServer.takeRequest().getHeader("If-None-Match"))
+            val secondRequest = mockWebServer.takeRequest()
+            assertEquals("W/\"abc-123\"", secondRequest.getHeader("If-None-Match"))
+            assertNull(secondRequest.getHeader(ETagInterceptor.HEADER_ENABLE_ETAG_CACHE))
+        }
+
+    @Test
+    fun `searchRepositories skips ETag caching and strips internal cache header`() =
+        runTest {
+            val body = """{"total_count":0,"items":[]}"""
+            mockWebServer.enqueue(MockResponse().addHeader("ETag", "W/\"search-etag-1\"").setBody(body))
+            mockWebServer.enqueue(MockResponse().setBody(body))
+
+            repeat(2) {
+                val response = api.searchRepositories(query = "kotlin")
+                assertEquals(200, response.code())
+                val request = mockWebServer.takeRequest()
+                assertNull(request.getHeader(ETagInterceptor.HEADER_ENABLE_ETAG_CACHE))
+                assertNull(request.getHeader("If-None-Match"))
+                assertNull(etagStore.getETag(requireNotNull(request.requestUrl).toString()))
+            }
         }
 
     @Test
