@@ -21,6 +21,8 @@ private val DarkColorScheme =
         onSurfaceVariant = DarkOnSurfaceVariant,
         outline = DarkOutline,
         outlineVariant = DarkOutlineVariant,
+        tertiaryContainer = DarkTertiaryContainer,
+        onTertiaryContainer = DarkOnTertiaryContainer,
     )
 
 private val LightColorScheme =
@@ -37,6 +39,8 @@ private val LightColorScheme =
         onSurfaceVariant = LightOnSurfaceVariant,
         outline = LightOutline,
         outlineVariant = LightOutlineVariant,
+        tertiaryContainer = LightTertiaryContainer,
+        onTertiaryContainer = LightOnTertiaryContainer,
     )
 
 @Composable

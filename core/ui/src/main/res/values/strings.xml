@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="migration_status_unread">未读</string>
+    <string name="migration_status_planned">计划升级</string>
+    <string name="migration_status_applied">已升级</string>
+    <string name="migration_status_ignored">已忽略</string>
+</resources>
