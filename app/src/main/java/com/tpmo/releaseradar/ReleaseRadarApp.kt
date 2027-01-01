@@ -1,38 +1,32 @@
 package com.tpmo.releaseradar
 
 import android.content.res.Configuration
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.compose.rememberNavController
 import com.tpmo.releaseradar.core.ui.theme.ReleaseRadarTheme
+import com.tpmo.releaseradar.navigation.AppNavHost
 
 @Composable
 fun ReleaseRadarApp(modifier: Modifier = Modifier) {
+    val navController = rememberNavController()
+
     Scaffold(
         modifier = modifier.fillMaxSize(),
         containerColor = MaterialTheme.colorScheme.background,
     ) { innerPadding ->
-        Box(
+        AppNavHost(
+            navController = navController,
             modifier =
                 Modifier
                     .fillMaxSize()
                     .padding(innerPadding),
-            contentAlignment = Alignment.Center,
-        ) {
-            Text(
-                text = stringResource(R.string.app_name),
-                style = MaterialTheme.typography.headlineMedium,
-                color = MaterialTheme.colorScheme.primary,
-            )
-        }
+        )
     }
 }
 
