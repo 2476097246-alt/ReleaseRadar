@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">ReleaseRadar</string>
+
+    <string name="nav_radar">雷达</string>
+    <string name="nav_discover">发现</string>
+    <string name="nav_settings">设置</string>
 </resources>
